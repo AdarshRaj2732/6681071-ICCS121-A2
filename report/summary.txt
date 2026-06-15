@@ -1,0 +1,93 @@
+Personal Finance Tracker - Summary Report
+
+Student ID: 6681071
+Course: ICCS121
+Assignment: A02
+
+================================================================================
+1. LINKED LIST IMPLEMENTATION
+================================================================================
+The program uses a singly linked list to store transactions dynamically.
+Each node (Transaction struct) contains:
+- TransactionType (INCOME or EXPENSE)
+- Description (string)
+- Amount (double)
+- is_new flag (1 = newly added, 0 = saved)
+- is_deleted flag (1 = marked for deletion)
+- next pointer to next node
+
+Advantages of linked list:
+- Dynamic memory allocation (no fixed size limit)
+- Easy insertion at any position
+- Efficient deletion without shifting elements
+
+================================================================================
+2. FEATURES IMPLEMENTED
+================================================================================
+- ADD INCOME: Add income transaction with description and amount
+- ADD EXPENSE: Add expense transaction with description and amount
+- DELETE: Mark transaction for deletion (removed on save)
+- PRINT: Display all transactions with status markers
+- FILE HANDLING: Load from file on startup, save only on quit
+- BALANCE CALCULATION: Real-time balance with budget status
+- INPUT VALIDATION: Rejects negative amounts and invalid positions
+
+================================================================================
+3. COMMANDS
+================================================================================
+add income     - Add an income transaction
+add expense    - Add an expense transaction
+delete <pos>   - Delete transaction at specified position
+print          - Display all transactions with markers
+quit           - Save transactions to file and exit
+
+================================================================================
+4. STATUS MARKERS
+================================================================================
+(saved)    - Transaction loaded from file
++++ i      - Newly added transaction (not yet saved)
+--- d      - Transaction marked for deletion (will be removed on save)
+
+================================================================================
+5. FILE STRUCTURE
+================================================================================
+6681071-ICCS121-A2/
+├── src/               - Source files (.c)
+├── include/           - Header files (.h)
+├── logs/              - Transaction logs
+├── release/           - Compiled executable
+├── report/            - Documentation
+└── Makefile           - Build automation
+
+================================================================================
+6. HOW TO COMPILE AND RUN
+================================================================================
+Compile: make compile
+Run: ./release/fintrack
+Clean: make clean
+
+================================================================================
+7. SAMPLE OUTPUT
+================================================================================
+Enter command: print
+1. Freelance Project   +250.00     (saved)
+2. Phone Bill          -45.00      (saved)
+3. Electricity Bill    -100.00     (saved)
+
+Current Balance: $105.00
+Budget Status: Within Budget
+
+Enter command: add income
+Enter income description: Salary
+Enter amount: 1200
+Income added at position 4.
+
+Current Balance: $1305.00
+Budget Status: Within Budget
+
+================================================================================
+8. CONCLUSION
+================================================================================
+The Personal Finance Tracker successfully implements all required features
+using a linked list data structure with robust file handling and input validation.
+
